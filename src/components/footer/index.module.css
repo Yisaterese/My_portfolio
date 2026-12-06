@@ -1,46 +1,64 @@
 .footer {
-    background-color: var(--wine-color);
-    border-top: 1px solid rgba(0, 0, 0, 0.1);
-
+  position: relative;
+  padding-top: 1px;
 }
 
-.footer__container{
-    padding: 1rem 0;
-    text-align: center;
+/* gradient top border using container-color → transparent */
+.footer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 10%;
+  right: 10%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(211, 211, 211, 0.4),
+    rgba(0, 0, 0, 0.3),
+    rgba(211, 211, 211, 0.4),
+    transparent
+  );
 }
 
+.footer__container {
+  padding: 1.75rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* ─── Social icons ───────────────────────────────────────────────── */
 .footer__social {
-    display: flex;
-    justify-content: center;
-    column-gap: 2rem;
+  display: flex;
+  gap: 1rem;
 }
 
 .footer__social_link {
-    color: var(--container-color);
-    font-size: 1rem;
-    padding: 0.2rem;
-    border-radius: 0.5rem;
-    display: inline-flex;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  font-size: 1.1rem;
+  color: var(--text-primary, #000);
+  background: rgba(0, 0, 0, 0.12);
+  border: 1px solid rgba(0, 0, 0, 0.18);
+  border-radius: 0.6rem;
+  transition: color 0.25s, background 0.25s, border-color 0.25s, transform 0.25s;
 }
 
 .footer__social_link:hover {
-    background-color: var(--title-color-dark);
+  color: #000;
+  background: rgba(0, 0, 0, 0.3);
+  border-color: rgba(0, 0, 0, 0.45);
+  transform: translateY(-3px);
 }
 
+/* ─── Copyright ──────────────────────────────────────────────────── */
 .footer__copy {
-    display: block;
-    color: var(--container-color);
-    margin-top: 1rem;
-    text-align: center;
-    font-size: var(--smaller-font-size);
-}
-
-
-@media screen and (max-width: 768px) {
-    .footer__social_link{
-        padding: 0.25rem;
-        border-radius: 0.25rem;
-        font-size: 1rem
-    }
-
+  font-size: var(--smaller-font-size, 0.813rem);
+  color: var(--text-secondary, #1a1a1a);
+  text-align: center;
 }

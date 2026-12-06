@@ -2,12 +2,12 @@ export const infoData = [
     {
         icon: "bx bx-award",
         title: "Technical Experience",
-        subtitle: "1+ years of experience"
+        subtitle: "3+ years of experience"
     },
     {
         icon: "bx bx-code-alt",
         title: "Coding Experience",
-        subtitle: "1+ Year of Hands-on Training"
+        subtitle: "3+ Years of Hands-on Training"
     },
     {
         icon: "bx bx-briefcase-alt",
@@ -44,16 +44,17 @@ export const technologiesData = [
     { name: "JUnit Testing" },
     { name: "PostgreSQL" },
     { name: "MySQL" },
-    {name: "MongoDB Compass"},
+    { name: "MongoDB Compass" },
     { name: "Django" },
     { name: "GitHub Actions" },
     { name: "Postman" },
-    {name: "Insomnia"},
+    { name: "Insomnia" },
     { name: "PyTest" },
     { name: "AWS" },
     { name: "Redux" },
+    { name: "Zustand" },
     { name: "MongoDB" },
+    { name: "Docker" },
     { name: "Render" },
-    { name: "vercel" },
-
+    { name: "Vercel" },
 ]

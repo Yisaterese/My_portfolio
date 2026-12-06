@@ -1,101 +1,95 @@
-.section{
-    padding: 1rem 0 ;
+.section {
+  padding: 5rem 0 3rem;
 }
 
-.section__title{
-    text-align: center;
-    font-size: 2.25rem;
-    margin-bottom: var(--mb-0-25);
-    white-space: nowrap;
+.section__title {
+  text-align: center;
+  font-size: 2.25rem;
+  margin-bottom: 0.25rem;
 }
 
+/* ─── 3-column grid ──────────────────────────────────────────────── */
 .skills__container {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    column-gap: 1.5rem;
-    justify-content: center;
-    max-width: 968px;
-    margin-left: auto;
-    margin-right: auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
 }
 
-.skills__content{
-    background-color: var(--container-color);
-    border: 1px solid rgba(0, 0, 0, 0.1);
-    padding: 1rem 4rem;
-    border-radius: 1.25rem;
+/* ─── Each skill card ────────────────────────────────────────────── */
+.skills__content {
+  background: rgba(0, 0, 0, 0.18);
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  border-radius: 1.25rem;
+  padding: 2rem 1.5rem;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: background 0.3s, border-color 0.3s, box-shadow 0.3s;
 }
 
-.skills__title{
-    font-size: var(--h3-font-size);
-    font-weight: var(--font-medium);
-    text-align: center;
-    margin-bottom: var(--mb-1-5);
+.skills__content:hover {
+  background: rgba(0, 0, 0, 0.3);
+  border-color: rgba(0, 0, 0, 0.45);
+  box-shadow: 0 8px 36px rgba(0, 0, 0, 0.2);
 }
 
-.skills__box{
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    justify-content: center;
-    column-gap: 2.5rem;
-
+.skills__title {
+  font-family: var(--display-font, sans-serif);
+  font-size: var(--h3-font-size, 1.125rem);
+  font-weight: var(--font-semi-bold, 600);
+  text-align: center;
+  margin-bottom: 1.5rem;
+  color: var(--text-primary, #000);
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.12);
 }
 
-.skills__group {
-    display: grid;
-    align-items: flex-start;
-    row-gap: 1rem;
-    padding-bottom: 1rem;
+/* ─── Pill tags grid ─────────────────────────────────────────────── */
+.skills__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  justify-content: center;
 }
 
-.skills__data{
-    display: flex;
-    column-gap: 0.5rem;
-}
-.skills .bx-badge-check{
-    font-size:1.1rem;
-    color: var(--title-color)
-
-}
-.icon{
-    font-size: 1.5rem;
-    color: var(--wine-color);
-    margin-bottom: var(--mb-0-5);
-}
-.skills__name{
-    font-size: var(--small-font-size);
-    font-weight: var(--font-medium);
-    line-height: 18px;
+/* Tags: dark pill on teal-grey bg */
+.skills__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.9rem;
+  border-radius: 9999px;
+  font-size: 0.8rem;
+  font-weight: var(--font-medium, 500);
+  background: rgba(0, 0, 0, 0.14);
+  color: var(--text-primary, #000);
+  border: 1px solid rgba(0, 0, 0, 0.22);
+  transition: background 0.25s, border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+  cursor: default;
+  white-space: nowrap;
 }
 
+.skills__tag:hover {
+  background: rgba(0, 0, 0, 0.28);
+  border-color: rgba(0, 0, 0, 0.45);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+}
 
+.skills__tag i {
+  font-size: 0.85rem;
+  color: var(--text-secondary, #1a1a1a);
+}
+
+/* ─── Mobile ─────────────────────────────────────────────────────── */
 @media screen and (max-width: 768px) {
+  .skills__container {
+    grid-template-columns: 1fr;
+  }
 
-    .skills__container {
-        display: block;
-    }
-
-    .skills__group {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 1.5rem;
-    }
-
-    .skills__content {
-        padding-top: 0.3rem;
-        padding-bottom: 0.2rem;
-        margin-bottom: 0.5rem;
-    }
-
-    .skills__box {
-        grid-template-columns: 1fr;
-    }
-
-    .section__title {
-        font-size: 1.5rem;
-        padding-top: 1rem;
-    }
-
-    .skills__title {
-        font-size: 1.25rem;
-    }
+  .section__title {
+    font-size: 1.75rem;
+  }
 }

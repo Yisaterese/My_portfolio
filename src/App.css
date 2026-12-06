@@ -1,48 +1,98 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 
+/* ─── Design Tokens ────────────────────────────────────────────────── */
+/*
+  Original palette preserved:
+    Body bg    → #65817E  (muted teal-grey)
+    Container  → #D3D3D3  (light grey)
+    Accent     → #000000  (black)
+
+  New variants are derived from these same hues:
+    Teal-grey darkened  → #3d5452  (card surfaces on the bg)
+    Teal-grey lightened → #7a9896  (hover border tints)
+    Black softened      → #1a1a1a  (card bg), #2e2e2e (hover)
+    Light grey tints    → #e8e8e8, #b8b8b8 (text hierarchy)
+*/
 :root {
-  --header-height: 3rem;
-  --hue: 0;
-  --sat: 50%;
+  /* ── Core palette (original values) ── */
+  --body-color:       #65817E;   /* page background — muted teal-grey */
+  --container-color:  #D3D3D3;   /* surfaces / card base */
+  --wine-color:       #000000;   /* primary accent — black */
+  --title-color-dark: #000000;
 
-  --title-color-dark: hsl(var(--hue), var(--sat), 0%);
-  --text-color: #D3D3D3;
-  --body-color:#65817E;
-  --container-color: #D3D3D3;
-  --wine-color: #000000;
+  /* ── Derived teal-grey variants ── */
+  --bg-primary:       #65817E;   /* alias for new components */
+  --bg-secondary:     #4f6b68;   /* slightly darker teal — section dividers */
+  --bg-card:          rgba(0, 0, 0, 0.18);   /* card glass on teal bg */
+  --bg-card-hover:    rgba(0, 0, 0, 0.28);
+  --border-glass:     rgba(0, 0, 0, 0.15);
+  --border-hover:     rgba(0, 0, 0, 0.5);
 
-  --body-font: "Poppins", sans-serif;
+  /* ── Accent variants (black family) ── */
+  --accent:           #000000;   /* primary black accent */
+  --accent-light:     #2e2e2e;   /* softened black for hover states */
+  --accent-glow:      rgba(0, 0, 0, 0.3);
 
-  --big-font-size: 3.5rem;
-  --h1-font-size: 2.25rem;
-  --h2-font-size: 1.5rem;
-  --h3-font-size: 1.25rem;
+  /* ── Second accent: a warm off-white lifted from --container-color ── */
+  --accent-2:         #D3D3D3;
+  --accent-2-glow:    rgba(211, 211, 211, 0.25);
+
+  /* ── Text hierarchy — BLACK preferred (against teal-grey bg) ── */
+  --text-primary:     #000000;   /* primary text — pure black */
+  --text-secondary:   #1a1a1a;   /* body copy — near-black */
+  --text-muted:       #3d3d3d;   /* muted labels */
+  --title-color:      #000000;   /* legacy alias */
+  --text-color:       #000000;   /* legacy alias */
+
+  /* ── Typography ── */
+  --body-font:        'Inter', sans-serif;
+  --display-font:     'Space Grotesk', sans-serif;
+
+  --big-font-size:    3.5rem;
+  --h1-font-size:     2.25rem;
+  --h2-font-size:     1.5rem;
+  --h3-font-size:     1.125rem;
   --normal-font-size: 1rem;
-  --small-font-size: 0.875rem;
-  --smaller-font-size: 0.813rem;
-  --tiny-font-size: 0.625rem;
+  --small-font-size:  0.875rem;
+  --smaller-font-size:0.813rem;
+  --tiny-font-size:   0.625rem;
 
-  --font-normal: 400;
-  --font-medium: 500;
-  --font-semi-bold: 600;
+  --font-normal:      400;
+  --font-medium:      500;
+  --font-semi-bold:   600;
+  --font-bold:        700;
 
+  /* ── Spacing ── */
+  --header-height:    4rem;
   --mb-0-25: 0.25rem;
-  --mb-0-5: 0.5rem;
+  --mb-0-5:  0.5rem;
   --mb-0-75: 0.75rem;
-  --mb-1: 1rem;
-  --mb-1-5: 1.5rem;
-  --mb-2: 2rem;
-  --mb-2-5: 2.5rem;
-  --mb-3: 3rem;
+  --mb-1:    1rem;
+  --mb-1-5:  1.5rem;
+  --mb-2:    2rem;
+  --mb-2-5:  2.5rem;
+  --mb-3:    3rem;
 
+  /* ── Shadows & FX ── */
+  --shadow-card:       0 4px 24px rgba(0,0,0,0.25);
+  --shadow-glow:       0 0 40px rgba(0,0,0,0.2);
+  --shadow-glow-hover: 0 0 60px rgba(0,0,0,0.35);
+
+  /* ── Layers ── */
   --z-tooltip: 100;
-  --z-fixed: 100;
-  --z-modal: 1000;
+  --z-fixed:   100;
+  --z-modal:   1000;
 
-
+  /* ── Radius ── */
+  --radius-sm:  0.5rem;
+  --radius-md:  0.75rem;
+  --radius-lg:  1rem;
+  --radius-xl:  1.5rem;
+  --radius-full:9999px;
 }
 
-*{
+/* ─── Reset ────────────────────────────────────────────────────────── */
+*, *::before, *::after {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
@@ -52,97 +102,132 @@ html {
   scroll-behavior: smooth;
 }
 
-body,
-button,
-input,
-textarea {
+body, button, input, textarea {
   font-family: var(--body-font);
   font-size: var(--normal-font-size);
 }
 
-body{
+body {
   background-color: var(--body-color);
-  color: var(--title-color);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  line-height: 1.6;
 }
 
-h1,h2,h3{
-  color: var(--title-color);
+h1, h2, h3 {
+  font-family: var(--display-font);
+  color: var(--text-primary);
   font-weight: var(--font-semi-bold);
+  line-height: 1.25;
 }
+ul  { list-style: none; }
+a   { text-decoration: none; }
+img { max-width: 100%; height: auto; }
 
-ul{
-  list-style: none;
-}
-
-a{
-  text-decoration: none;
-}
-
-button{
+button {
   cursor: pointer;
   border: none;
   outline: none;
 }
 
-img{
-  max-width: 100%;
-  height: auto;
-}
-.section{
-  padding: 6rem 0 2rem;
+/* ─── Layout Utilities ─────────────────────────────────────────────── */
+.section {
+  padding: 6rem 0 3rem;
+  /* Offset hash-link scroll targets so they land below the fixed header */
+  scroll-margin-top: var(--header-height, 4rem);
 }
 
-.section__title{
+.section__title {
   font-size: var(--h1-font-size);
-  color: var(--title-color);
-
+  font-family: var(--display-font);
+  color: var(--text-primary);
+  margin-bottom: 0.5rem;
 }
-.section__subtitle{
+
+.section__subtitle {
   display: block;
-  margin-bottom: 1rem;
+  font-size: var(--small-font-size);
+  font-weight: var(--font-medium);
   color: var(--wine-color);
-  font-size: var(--h3-font-size);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 3rem;
 }
 
 .section__title,
-.section__subtitle{
+.section__subtitle {
   text-align: center;
 }
 
-.container{
-  max-width: 968px;
-  margin-left: auto;
-  margin-right: auto;
+/* Accent underline — black, matches original wine-color */
+.section__title::after {
+  content: '';
+  display: block;
+  width: 3rem;
+  height: 3px;
+  background: var(--wine-color);
+  border-radius: var(--radius-full);
+  margin: 0.5rem auto 0;
+  opacity: 0.6;
 }
 
-.grid{
+.container {
+  max-width: 1100px;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 0 1.5rem;
+}
+
+.grid {
   display: grid;
   gap: 1.5rem;
 }
 
-
+/* ─── Buttons ──────────────────────────────────────────────────────── */
 .button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    background-color: var(--wine-color);
-    color: var(--container-color);
-    padding: 0.75rem 1.5rem;
-    border-radius: 0.5rem;
-    text-transform: uppercase;
-    text-decoration: none;
-    transition: 0.3s;
-}
-
-.button:hover{
-  background-color: var(--title-color-dark);
-}
-
-.button__icon{
-  margin-left: var(--mb-0-5);
-}
-
-.button__flex{
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: var(--wine-color);
+  color: var(--container-color);
+  padding: 0.8rem 1.75rem;
+  border-radius: var(--radius-full);
+  font-weight: var(--font-semi-bold);
+  font-size: var(--small-font-size);
+  letter-spacing: 0.03em;
+  transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.button:hover {
+  background-color: var(--accent-light);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.button__icon  { margin-left: var(--mb-0-5); }
+.button__flex  { display: inline-flex; align-items: center; }
+
+/* ─── Glass Card ───────────────────────────────────────────────────── */
+/* On the teal-grey background, glass = semi-transparent black tint */
+.glass-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-lg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.glass-card:hover {
+  background: var(--bg-card-hover);
+  border-color: var(--border-hover);
+  box-shadow: var(--shadow-glow);
+}
+
+/* ─── Gradient Text (uses container-color family) ──────────────────── */
+.gradient-text {
+  color: var(--container-color);
 }
